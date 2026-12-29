@@ -1,7 +1,15 @@
 import React from 'react'
-import {Link} from 'react-router-dom'
+import {Link, useNavigate} from 'react-router-dom'
 
 const Home = ({handleAdd, handleminus, count}) => {
+
+  const navigate = useNavigate()
+
+  const handleLogout = () =>{
+    localStorage.removeItem("token")
+    navigate("/login")
+  }
+
   return (
     <div>
         <header>
@@ -19,6 +27,8 @@ const Home = ({handleAdd, handleminus, count}) => {
           <button onClick={handleAdd}>+</button>
           <button onClick={handleminus}> - </button>
         </div>
+
+        <button onClick={handleLogout}>Logout</button>
 
 
       </header>

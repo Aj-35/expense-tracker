@@ -10,6 +10,7 @@ import Budgets from './Budgets';
 import Transactions from './Transactions';
 import Reports from './Reports';
 import Settings from './Settings';
+import ProtectedRoute from './ProtectedRoute';
 
 function App() {
 
@@ -36,11 +37,11 @@ function App() {
 
       <main className = 'content-area' onClick={closeSidebar}>
       <Routes>
-        <Route path='/dashboard' element = {<DashBoard />}/>
-        <Route path='/budgets' element = { <Budgets/>}/>
-        <Route path='/transactions' element = {<Transactions amount = {amount} setAmount = {setAmount}/>}/>
-        <Route path='/reports' element = {<Reports />}/>
-        <Route path='/settings' element = {<Settings />}/>
+        <Route path='/dashboard' element = { <ProtectedRoute > <DashBoard /> </ProtectedRoute>}/>
+        <Route path='/budgets' element = { <ProtectedRoute> <Budgets/> </ProtectedRoute>}/>
+        <Route path='/transactions' element = { <ProtectedRoute> <Transactions amount = {amount} setAmount = {setAmount}/> </ProtectedRoute>}/>
+        <Route path='/reports' element = {<ProtectedRoute > <Reports /> </ProtectedRoute>}/>
+        <Route path='/settings' element = {<ProtectedRoute> <Settings /> </ProtectedRoute>}/>
 
         <Route path='/login' element = {<Login />}/> 
         <Route path='/'  element= {

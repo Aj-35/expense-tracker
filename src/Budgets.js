@@ -11,6 +11,7 @@ const Budgets = () => {
   const [foodBudget,setFoodBudget] = useState('');
   const [rentBudget,setRentBudget] = useState('');
   const [billsBudget,setBillsBudget] = useState('')
+  const [income,setIncome] = useState('')
 
 
   const [transactions,setTransactions] = useState([])
@@ -53,6 +54,7 @@ const Budgets = () => {
       event.preventDefault()
       try{
           const addNewBudget = {
+          income,
           foodBudget,
           rentBudget,
           billsBudget
@@ -85,6 +87,7 @@ const Budgets = () => {
 
   const handleEdit = (budget) => {
     setEditingID(budget.id)
+    setIncome(budget.income)
     setFoodBudget(budget.foodBudget)
     setRentBudget(budget.rentBudget)
     setBillsBudget(budget.billsBudget)
@@ -116,6 +119,14 @@ const Budgets = () => {
         {showForm && (
           <div>
         <form onSubmit={handleBudget} className='budget-form'> 
+          <label className='income'>
+            <input 
+              type="number"
+              placeholder='Enter your Income'
+              value={income}
+              onChange={(event) => setIncome(event.target.value)} 
+            />
+          </label>
           <label className='food-budget'>
             <input 
               type="number" 
@@ -153,6 +164,10 @@ const Budgets = () => {
 
         {budgets &&
           <div className='budget-content'>
+            <div className='budget-card'>
+              <h3>Income</h3>
+              <span>{budgets.income}</span>
+            </div>
             <div className='budget-card'>
               <h3>Food</h3>
               <span>{categoryTotals.food}/{budgets.foodBudget}</span>

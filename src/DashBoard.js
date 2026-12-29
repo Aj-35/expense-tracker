@@ -1,12 +1,53 @@
-import React from 'react'
-import './Sidebar.css'
+import React, { useEffect, useState } from 'react'
+import './DashBoard.css'
 import {PieChart , Pie, Cell, Tooltip, Legend} from 'recharts'
+import { getBudget } from './services/budgetservice'
+import {getTransaction} from './services/trancservice'
 
 const DashBoard = () => {
+  const [budgets,setBudgets] = useState([])
+  const [transactions,setTransactions] = useState([])
+
+  useEffect(() => {
+      fetchBudget()
+      fetchTransaction()
+  },[])
+
+  const fetchBudget = async () => {
+    try{
+      const response = await getBudget()
+      const b = response.data[0]
+      if(b){
+        setBudgets(b)
+        
+        /* setFoodBudget(b.foodBudget)
+        setRentBudget(b.rentBudget)
+        setBillsBudget(b.billsBudget) */
+      }
+    }
+    catch(err){
+      console.log(err.message)
+      alert("Can't reach the server")
+    }
+  }
+
+  const fetchTransaction = async () => {
+    try{
+      const response = await getTransaction()
+      setTransactions(response.data)
+    }
+    catch(err){
+      console.log(err.message)
+      alert("Can't reach the server")
+    }
+  }
+
+  const recentTransactions = [...transactions].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,5)
+
   const today = new Date();
   const dateString = today.toLocaleDateString();
 
-  const income = 50000
+  const income = budgets.income || 0
   const expense = 30000
   const balance = income - expense
 
@@ -21,23 +62,25 @@ const DashBoard = () => {
 
 
   return (
-     <div>
+     <div className="dashboard">
       <header>
         <h1>Today is {dateString}</h1>
       </header>
         <h1>DashBoard</h1>
 
-      <div className='box'>
-        Total Income 
-        {income}
-      </div>
-      <div className='box'>
-        Total Expense
-        {expense}
-      </div>
-      <div className='box'>
-        Balance
-        {balance}
+      <div className='dashboard-badges'>
+        <div className='box'>
+          Total Income
+          {income}
+        </div>
+        <div className='box'>
+          Total Expense
+          {expense}
+        </div>
+        <div className='box'>
+          Balance
+          {balance}
+        </div>
       </div>
 
 
@@ -65,17 +108,21 @@ const DashBoard = () => {
       
       
       <table>
-        <tbody>
+        <thead>
           <tr>
-            <th>Name</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Description</th>
           </tr>
-          <tr>
-            <td>Burger</td>
-            <td>Food</td>
-            <td>150</td>
+        </thead>
+        <tbody>
+          {recentTransactions.map((transaction) => (
+          <tr key={transaction.id}>
+            <td>{transaction.category}</td>
+            <td>{transaction.amount}</td>
+            <td>{transaction.description}</td>
           </tr>
+          ))} 
           
         </tbody>
       </table>
